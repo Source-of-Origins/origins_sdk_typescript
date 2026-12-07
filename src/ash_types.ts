@@ -110,7 +110,7 @@ export type TenantAttributesOnlySchema = {
 // User Schema
 export type UserResourceSchema = {
   __type: "Resource";
-  __primitiveFields: "aud" | "banned_until" | "confirmation_sent_at" | "confirmed_at" | "created_at" | "current_streak" | "deleted_at" | "email" | "email_confirmed_at" | "flagged_conversation_count" | "id" | "instance_id" | "invited_at" | "is_creator" | "is_super_admin" | "last_sign_in_at" | "lifetime_value_cents" | "longest_streak" | "member_status" | "name" | "phone" | "phone_change_sent_at" | "phone_confirmed_at" | "plan_name" | "program_titles" | "raw_app_meta_data" | "raw_user_meta_data" | "reauthentication_sent_at" | "recovery_sent_at" | "role" | "stripe_subscription_url" | "tenant_id" | "updated_at";
+  __primitiveFields: "aud" | "banned_until" | "confirmation_sent_at" | "confirmed_at" | "created_at" | "current_streak" | "deleted_at" | "email" | "email_confirmed_at" | "flagged_conversation_count" | "id" | "instance_id" | "invited_at" | "is_creator" | "is_super_admin" | "last_active_at" | "last_sign_in_at" | "lifetime_value_cents" | "longest_streak" | "member_status" | "name" | "phone" | "phone_change_sent_at" | "phone_confirmed_at" | "plan_name" | "raw_app_meta_data" | "raw_user_meta_data" | "reauthentication_sent_at" | "recovery_sent_at" | "role" | "stripe_subscription_url" | "tenant_id" | "updated_at";
   aud: string | null;
   banned_until: UtcDateTimeUsec | null;
   confirmation_sent_at: UtcDateTimeUsec | null;
@@ -126,6 +126,7 @@ export type UserResourceSchema = {
   invited_at: UtcDateTimeUsec | null;
   is_creator: boolean;
   is_super_admin: boolean | null;
+  last_active_at: UtcDateTimeUsec | null;
   last_sign_in_at: UtcDateTimeUsec | null;
   lifetime_value_cents: number;
   longest_streak: number | null;
@@ -135,7 +136,6 @@ export type UserResourceSchema = {
   phone_change_sent_at: UtcDateTimeUsec | null;
   phone_confirmed_at: UtcDateTimeUsec | null;
   plan_name: string | null;
-  program_titles: Array<string>;
   raw_app_meta_data: Record<string, any> | null;
   raw_user_meta_data: Record<string, any> | null;
   reauthentication_sent_at: UtcDateTimeUsec | null;
@@ -144,6 +144,8 @@ export type UserResourceSchema = {
   stripe_subscription_url: string | null;
   tenant_id: UUID;
   updated_at: UtcDateTimeUsec;
+  program_progress: { __array: true; app_id: UUID, title: string, status: "active" | "completed" | "not_started" | "paused" | "reactivated", enrolled_at: UtcDateTime | null, last_active_at: UtcDateTimeUsec | null, completed: number, total: number, module_number: number | null, module_count: number, module_title: string | null, next_activity: string | null, __type: "TypedMap", __primitiveFields: "app_id" | "title" | "status" | "enrolled_at" | "last_active_at" | "completed" | "total" | "module_number" | "module_count" | "module_title" | "next_activity" } | null;
+  program_story: { __array: true; at: UtcDateTimeUsec, kind: "activity" | "enrolled" | "journal" | "module", title: string, program: string, detail: string | null, questions: Array<string>, answers: Array<string>, __type: "TypedMap", __primitiveFields: "at" | "kind" | "title" | "program" | "detail" | "questions" | "answers" } | null;
   origin_entities: { __type: "Relationship"; __array: true; __resource: OriginEntityResourceSchema; __pagination: "keyset"; __filterInput: OriginEntityFilterInput; __sortField: OriginEntitySortField; };
   origin_entity_memberships: { __type: "Relationship"; __array: true; __resource: OriginEntityStaffMembershipResourceSchema; __pagination: "mixed"; __filterInput: OriginEntityStaffMembershipFilterInput; __sortField: OriginEntityStaffMembershipSortField; };
   profile: { __type: "Relationship"; __resource: UserProfileResourceSchema | null; };
@@ -574,6 +576,7 @@ export type AppResourceSchema = {
   example_briefing: { __type: "Relationship"; __resource: DailyBriefingResourceSchema | null; };
   generation_history: { __type: "ComplexCalculation"; __returnType: Array<GenerationHistoryEntryResourceSchema> | null; __args: { limit?: number | null; before?: string | null }; };
   origin_entity: { __type: "Relationship"; __resource: OriginEntityResourceSchema; };
+  programs: { __type: "Relationship"; __array: true; __resource: AppResourceSchema; __pagination: "keyset"; __filterInput: AppFilterInput; __sortField: AppSortField; };
 };
 
 
@@ -1423,7 +1426,7 @@ export type CourseActivityCompletionAttributesOnlySchema = {
 // CourseEnrollment Schema
 export type CourseEnrollmentResourceSchema = {
   __type: "Resource";
-  __primitiveFields: "app_id" | "assessment_answers" | "character_id" | "created_at" | "current_personalization_id" | "current_phase_id" | "current_phase_started_at" | "current_session_id" | "enrolled_at" | "entered_session_ids" | "id" | "reactivated_at" | "settings" | "status" | "streak_count" | "streak_last_date" | "updated_at" | "user_id";
+  __primitiveFields: "app_id" | "assessment_answers" | "character_id" | "created_at" | "current_personalization_id" | "current_phase_id" | "current_phase_started_at" | "current_session_id" | "enrolled_at" | "entered_session_ids" | "id" | "reactivated_at" | "settings" | "status" | "streak_count" | "streak_last_date" | "unlocked" | "updated_at" | "user_id";
   app_id: UUID;
   assessment_answers: Record<string, any> | null;
   character_id: UUID;
@@ -1440,11 +1443,14 @@ export type CourseEnrollmentResourceSchema = {
   status: "active" | "completed" | "not_started" | "paused" | "reactivated";
   streak_count: number | null;
   streak_last_date: AshDate | null;
+  unlocked: boolean | null;
   updated_at: UtcDateTimeUsec;
   user_id: UUID;
+  course: { __type: "Relationship"; __resource: GatedCoursePayloadResourceSchema | null; };
   activity_completions: { __type: "Relationship"; __array: true; __resource: CourseActivityCompletionResourceSchema; __filterInput: CourseActivityCompletionFilterInput; __sortField: CourseActivityCompletionSortField; };
   app: { __type: "Relationship"; __resource: AppResourceSchema; };
   character: { __type: "Relationship"; __resource: OriginEntityResourceSchema; };
+  libraries: { __type: "Relationship"; __array: true; __resource: LibraryResourceSchema; __pagination: "keyset"; __filterInput: LibraryFilterInput; __sortField: LibrarySortField; };
   user: { __type: "Relationship"; __resource: UserResourceSchema; };
 };
 
@@ -1904,6 +1910,34 @@ export type ProgramTestAttributesOnlySchema = {
   program_id: UUID;
   test_user_id: UUID | null;
   updated_at: UtcDateTimeUsec;
+};
+
+
+// Purchase Schema
+export type PurchaseResourceSchema = {
+  __type: "Resource";
+  __primitiveFields: "amount_cents" | "created_at" | "currency" | "fulfilled_at" | "id" | "plan_id" | "user_id";
+  amount_cents: number;
+  created_at: UtcDateTimeUsec;
+  currency: string;
+  fulfilled_at: UtcDateTimeUsec | null;
+  id: UUID;
+  plan_id: UUID;
+  user_id: UUID;
+};
+
+
+
+export type PurchaseAttributesOnlySchema = {
+  __type: "Resource";
+  __primitiveFields: "amount_cents" | "created_at" | "currency" | "fulfilled_at" | "id" | "plan_id" | "user_id";
+  amount_cents: number;
+  created_at: UtcDateTimeUsec;
+  currency: string;
+  fulfilled_at: UtcDateTimeUsec | null;
+  id: UUID;
+  plan_id: UUID;
+  user_id: UUID;
 };
 
 
@@ -3890,6 +3924,17 @@ export type UserFilterInput = {
     in?: Array<boolean>;
   };
 
+  last_active_at?: {
+    is_nil?: boolean;
+    eq?: UtcDateTimeUsec;
+    not_eq?: UtcDateTimeUsec;
+    in?: Array<UtcDateTimeUsec>;
+    less_than?: UtcDateTimeUsec;
+    greater_than?: UtcDateTimeUsec;
+    less_than_or_equal?: UtcDateTimeUsec;
+    greater_than_or_equal?: UtcDateTimeUsec;
+  };
+
   last_sign_in_at?: {
     is_nil?: boolean;
     eq?: UtcDateTimeUsec;
@@ -3997,11 +4042,20 @@ export type UserFilterInput = {
     string_starts_with?: string;
   };
 
-  program_titles?: {
-    eq?: Array<string>;
-    not_eq?: Array<string>;
-    in?: Array<Array<string>>;
-    has?: string;
+  program_progress?: {
+    is_nil?: boolean;
+    eq?: Array<{app_id: UUID, title: string, status: "active" | "completed" | "not_started" | "paused" | "reactivated", enrolled_at: UtcDateTime | null, last_active_at: UtcDateTimeUsec | null, completed: number, total: number, module_number: number | null, module_count: number, module_title: string | null, next_activity: string | null, __type: "TypedMap", __primitiveFields: "app_id" | "title" | "status" | "enrolled_at" | "last_active_at" | "completed" | "total" | "module_number" | "module_count" | "module_title" | "next_activity"}>;
+    not_eq?: Array<{app_id: UUID, title: string, status: "active" | "completed" | "not_started" | "paused" | "reactivated", enrolled_at: UtcDateTime | null, last_active_at: UtcDateTimeUsec | null, completed: number, total: number, module_number: number | null, module_count: number, module_title: string | null, next_activity: string | null, __type: "TypedMap", __primitiveFields: "app_id" | "title" | "status" | "enrolled_at" | "last_active_at" | "completed" | "total" | "module_number" | "module_count" | "module_title" | "next_activity"}>;
+    in?: Array<Array<{app_id: UUID, title: string, status: "active" | "completed" | "not_started" | "paused" | "reactivated", enrolled_at: UtcDateTime | null, last_active_at: UtcDateTimeUsec | null, completed: number, total: number, module_number: number | null, module_count: number, module_title: string | null, next_activity: string | null, __type: "TypedMap", __primitiveFields: "app_id" | "title" | "status" | "enrolled_at" | "last_active_at" | "completed" | "total" | "module_number" | "module_count" | "module_title" | "next_activity"}>>;
+    has?: {app_id: UUID, title: string, status: "active" | "completed" | "not_started" | "paused" | "reactivated", enrolled_at: UtcDateTime | null, last_active_at: UtcDateTimeUsec | null, completed: number, total: number, module_number: number | null, module_count: number, module_title: string | null, next_activity: string | null, __type: "TypedMap", __primitiveFields: "app_id" | "title" | "status" | "enrolled_at" | "last_active_at" | "completed" | "total" | "module_number" | "module_count" | "module_title" | "next_activity"};
+  };
+
+  program_story?: {
+    is_nil?: boolean;
+    eq?: Array<{at: UtcDateTimeUsec, kind: "activity" | "enrolled" | "journal" | "module", title: string, program: string, detail: string | null, questions: Array<string>, answers: Array<string>, __type: "TypedMap", __primitiveFields: "at" | "kind" | "title" | "program" | "detail" | "questions" | "answers"}>;
+    not_eq?: Array<{at: UtcDateTimeUsec, kind: "activity" | "enrolled" | "journal" | "module", title: string, program: string, detail: string | null, questions: Array<string>, answers: Array<string>, __type: "TypedMap", __primitiveFields: "at" | "kind" | "title" | "program" | "detail" | "questions" | "answers"}>;
+    in?: Array<Array<{at: UtcDateTimeUsec, kind: "activity" | "enrolled" | "journal" | "module", title: string, program: string, detail: string | null, questions: Array<string>, answers: Array<string>, __type: "TypedMap", __primitiveFields: "at" | "kind" | "title" | "program" | "detail" | "questions" | "answers"}>>;
+    has?: {at: UtcDateTimeUsec, kind: "activity" | "enrolled" | "journal" | "module", title: string, program: string, detail: string | null, questions: Array<string>, answers: Array<string>, __type: "TypedMap", __primitiveFields: "at" | "kind" | "title" | "program" | "detail" | "questions" | "answers"};
   };
 
   raw_app_meta_data?: {
@@ -5324,6 +5378,8 @@ export type AppFilterInput = {
   };
 
   origin_entity?: OriginEntityFilterInput;
+
+  programs?: AppFilterInput;
 
 };
 export type AssessmentGraphFilterInput = {
@@ -7279,6 +7335,17 @@ export type CourseEnrollmentFilterInput = {
     greater_than_or_equal?: UUID;
   };
 
+  course?: {
+    is_nil?: boolean;
+    eq?: GatedCoursePayloadResourceSchema;
+    not_eq?: GatedCoursePayloadResourceSchema;
+    in?: Array<GatedCoursePayloadResourceSchema>;
+    less_than?: GatedCoursePayloadResourceSchema;
+    greater_than?: GatedCoursePayloadResourceSchema;
+    less_than_or_equal?: GatedCoursePayloadResourceSchema;
+    greater_than_or_equal?: GatedCoursePayloadResourceSchema;
+  };
+
   created_at?: {
     eq?: UtcDateTimeUsec;
     not_eq?: UtcDateTimeUsec;
@@ -7421,6 +7488,13 @@ export type CourseEnrollmentFilterInput = {
     greater_than_or_equal?: AshDate;
   };
 
+  unlocked?: {
+    is_nil?: boolean;
+    eq?: boolean;
+    not_eq?: boolean;
+    in?: Array<boolean>;
+  };
+
   updated_at?: {
     eq?: UtcDateTimeUsec;
     not_eq?: UtcDateTimeUsec;
@@ -7446,6 +7520,8 @@ export type CourseEnrollmentFilterInput = {
   app?: AppFilterInput;
 
   character?: OriginEntityFilterInput;
+
+  libraries?: LibraryFilterInput;
 
   user?: UserFilterInput;
 
@@ -8631,6 +8707,87 @@ export type ProgramTestFilterInput = {
   program?: AppFilterInput;
 
   test_user?: UserFilterInput;
+
+};
+export type PurchaseFilterInput = {
+  and?: Array<PurchaseFilterInput>;
+  or?: Array<PurchaseFilterInput>;
+  not?: Array<PurchaseFilterInput>;
+
+  amount_cents?: {
+    eq?: number;
+    not_eq?: number;
+    in?: Array<number>;
+    less_than?: number;
+    greater_than?: number;
+    less_than_or_equal?: number;
+    greater_than_or_equal?: number;
+  };
+
+  created_at?: {
+    eq?: UtcDateTimeUsec;
+    not_eq?: UtcDateTimeUsec;
+    in?: Array<UtcDateTimeUsec>;
+    less_than?: UtcDateTimeUsec;
+    greater_than?: UtcDateTimeUsec;
+    less_than_or_equal?: UtcDateTimeUsec;
+    greater_than_or_equal?: UtcDateTimeUsec;
+  };
+
+  currency?: {
+    eq?: string;
+    not_eq?: string;
+    in?: Array<string>;
+    less_than?: string;
+    greater_than?: string;
+    less_than_or_equal?: string;
+    greater_than_or_equal?: string;
+    contains?: string;
+    string_ends_with?: string;
+    string_starts_with?: string;
+  };
+
+  fulfilled_at?: {
+    is_nil?: boolean;
+    eq?: UtcDateTimeUsec;
+    not_eq?: UtcDateTimeUsec;
+    in?: Array<UtcDateTimeUsec>;
+    less_than?: UtcDateTimeUsec;
+    greater_than?: UtcDateTimeUsec;
+    less_than_or_equal?: UtcDateTimeUsec;
+    greater_than_or_equal?: UtcDateTimeUsec;
+  };
+
+  id?: {
+    eq?: UUID;
+    not_eq?: UUID;
+    in?: Array<UUID>;
+    less_than?: UUID;
+    greater_than?: UUID;
+    less_than_or_equal?: UUID;
+    greater_than_or_equal?: UUID;
+  };
+
+  plan_id?: {
+    eq?: UUID;
+    not_eq?: UUID;
+    in?: Array<UUID>;
+    less_than?: UUID;
+    greater_than?: UUID;
+    less_than_or_equal?: UUID;
+    greater_than_or_equal?: UUID;
+  };
+
+  user_id?: {
+    eq?: UUID;
+    not_eq?: UUID;
+    in?: Array<UUID>;
+    less_than?: UUID;
+    greater_than?: UUID;
+    less_than_or_equal?: UUID;
+    greater_than_or_equal?: UUID;
+  };
+
 
 };
 export type OriginsAppsSliderFilterInput = {
@@ -13784,7 +13941,7 @@ export type StaffTenantGrantFilterField = (typeof staffTenantGrantFilterFields)[
 export const tenantFilterFields = ["archived_at", "created_at", "id", "name", "root_origin_entity_id", "slug", "status", "updated_at", "root_origin_entity"] as const;
 export type TenantFilterField = (typeof tenantFilterFields)[number];
 
-export const userFilterFields = ["aud", "banned_until", "confirmation_sent_at", "confirmed_at", "created_at", "current_streak", "deleted_at", "email", "email_confirmed_at", "flagged_conversation_count", "id", "instance_id", "invited_at", "is_creator", "is_super_admin", "last_sign_in_at", "lifetime_value_cents", "longest_streak", "member_status", "name", "phone", "phone_change_sent_at", "phone_confirmed_at", "plan_name", "program_titles", "raw_app_meta_data", "raw_user_meta_data", "reauthentication_sent_at", "recovery_sent_at", "role", "stripe_subscription_url", "tenant_id", "updated_at", "origin_entities", "origin_entity_memberships", "profile", "staff_tenant_grants", "tenant"] as const;
+export const userFilterFields = ["aud", "banned_until", "confirmation_sent_at", "confirmed_at", "created_at", "current_streak", "deleted_at", "email", "email_confirmed_at", "flagged_conversation_count", "id", "instance_id", "invited_at", "is_creator", "is_super_admin", "last_active_at", "last_sign_in_at", "lifetime_value_cents", "longest_streak", "member_status", "name", "phone", "phone_change_sent_at", "phone_confirmed_at", "plan_name", "program_progress", "program_story", "raw_app_meta_data", "raw_user_meta_data", "reauthentication_sent_at", "recovery_sent_at", "role", "stripe_subscription_url", "tenant_id", "updated_at", "origin_entities", "origin_entity_memberships", "profile", "staff_tenant_grants", "tenant"] as const;
 export type UserFilterField = (typeof userFilterFields)[number];
 
 export const signInLinkResponseFilterFields = ["status"] as const;
@@ -13823,7 +13980,7 @@ export type TurnStateFilterField = (typeof turnStateFilterFields)[number];
 export const agentMemoryFilterFields = ["id", "label", "value"] as const;
 export type AgentMemoryFilterField = (typeof agentMemoryFilterFields)[number];
 
-export const appFilterFields = ["agent_public", "assessment_graph", "authoring_document", "cover_image_url", "created_at", "example_briefing", "generation_error", "generation_format", "generation_history", "generation_prompt", "generation_status", "has_agent_state", "id", "is_published", "markdoc_content", "meta", "origin_entity_id", "page_type", "slug", "source", "title", "updated_at", "origin_entity"] as const;
+export const appFilterFields = ["agent_public", "assessment_graph", "authoring_document", "cover_image_url", "created_at", "example_briefing", "generation_error", "generation_format", "generation_history", "generation_prompt", "generation_status", "has_agent_state", "id", "is_published", "markdoc_content", "meta", "origin_entity_id", "page_type", "slug", "source", "title", "updated_at", "origin_entity", "programs"] as const;
 export type AppFilterField = (typeof appFilterFields)[number];
 
 export const assessmentGraphFilterFields = ["edges", "nodes", "start_node"] as const;
@@ -13892,7 +14049,7 @@ export type CourseUnlocksWhenFilterField = (typeof courseUnlocksWhenFilterFields
 export const courseActivityCompletionFilterFields = ["activity_id", "attachments", "completed_date", "created_at", "duration_seconds", "enrollment_id", "id", "notes", "responses", "step_id", "updated_at", "enrollment"] as const;
 export type CourseActivityCompletionFilterField = (typeof courseActivityCompletionFilterFields)[number];
 
-export const courseEnrollmentFilterFields = ["app_id", "assessment_answers", "character_id", "created_at", "current_personalization_id", "current_phase_id", "current_phase_started_at", "current_session_id", "enrolled_at", "entered_session_ids", "id", "reactivated_at", "settings", "status", "streak_count", "streak_last_date", "updated_at", "user_id", "activity_completions", "app", "character", "user"] as const;
+export const courseEnrollmentFilterFields = ["app_id", "assessment_answers", "character_id", "course", "created_at", "current_personalization_id", "current_phase_id", "current_phase_started_at", "current_session_id", "enrolled_at", "entered_session_ids", "id", "reactivated_at", "settings", "status", "streak_count", "streak_last_date", "unlocked", "updated_at", "user_id", "activity_completions", "app", "character", "libraries", "user"] as const;
 export type CourseEnrollmentFilterField = (typeof courseEnrollmentFilterFields)[number];
 
 export const activityCompletionSummaryFilterFields = ["activity_id", "completed_date", "id", "responses", "step_id"] as const;
@@ -13930,6 +14087,9 @@ export type PlanFilterField = (typeof planFilterFields)[number];
 
 export const programTestFilterFields = ["coach_conversation_id", "created_at", "id", "name", "program_id", "test_user_id", "updated_at", "memories", "program", "test_user"] as const;
 export type ProgramTestFilterField = (typeof programTestFilterFields)[number];
+
+export const purchaseFilterFields = ["amount_cents", "created_at", "currency", "fulfilled_at", "id", "plan_id", "user_id"] as const;
+export type PurchaseFilterField = (typeof purchaseFilterFields)[number];
 
 export const originsAppsSliderFilterFields = ["high_label", "id", "label", "low_label", "max", "min"] as const;
 export type OriginsAppsSliderFilterField = (typeof originsAppsSliderFilterFields)[number];
@@ -14043,7 +14203,7 @@ export type StaffTenantGrantSortField = (typeof staffTenantGrantSortFields)[numb
 export const tenantSortFields = ["archived_at", "created_at", "id", "name", "root_origin_entity_id", "slug", "status", "updated_at"] as const;
 export type TenantSortField = (typeof tenantSortFields)[number];
 
-export const userSortFields = ["aud", "banned_until", "confirmation_sent_at", "confirmed_at", "created_at", "current_streak", "deleted_at", "email", "email_confirmed_at", "flagged_conversation_count", "id", "instance_id", "invited_at", "is_creator", "is_super_admin", "last_sign_in_at", "lifetime_value_cents", "longest_streak", "member_status", "name", "phone", "phone_change_sent_at", "phone_confirmed_at", "plan_name", "program_titles", "raw_app_meta_data", "raw_user_meta_data", "reauthentication_sent_at", "recovery_sent_at", "role", "stripe_subscription_url", "tenant_id", "updated_at"] as const;
+export const userSortFields = ["aud", "banned_until", "confirmation_sent_at", "confirmed_at", "created_at", "current_streak", "deleted_at", "email", "email_confirmed_at", "flagged_conversation_count", "id", "instance_id", "invited_at", "is_creator", "is_super_admin", "last_active_at", "last_sign_in_at", "lifetime_value_cents", "longest_streak", "member_status", "name", "phone", "phone_change_sent_at", "phone_confirmed_at", "plan_name", "program_progress", "program_story", "raw_app_meta_data", "raw_user_meta_data", "reauthentication_sent_at", "recovery_sent_at", "role", "stripe_subscription_url", "tenant_id", "updated_at"] as const;
 export type UserSortField = (typeof userSortFields)[number];
 
 export const signInLinkResponseSortFields = ["status"] as const;
@@ -14151,7 +14311,7 @@ export type CourseUnlocksWhenSortField = (typeof courseUnlocksWhenSortFields)[nu
 export const courseActivityCompletionSortFields = ["activity_id", "attachments", "completed_date", "created_at", "duration_seconds", "enrollment_id", "id", "notes", "responses", "step_id", "updated_at"] as const;
 export type CourseActivityCompletionSortField = (typeof courseActivityCompletionSortFields)[number];
 
-export const courseEnrollmentSortFields = ["app_id", "assessment_answers", "character_id", "created_at", "current_personalization_id", "current_phase_id", "current_phase_started_at", "current_session_id", "enrolled_at", "entered_session_ids", "id", "reactivated_at", "settings", "status", "streak_count", "streak_last_date", "updated_at", "user_id"] as const;
+export const courseEnrollmentSortFields = ["app_id", "assessment_answers", "character_id", "course", "created_at", "current_personalization_id", "current_phase_id", "current_phase_started_at", "current_session_id", "enrolled_at", "entered_session_ids", "id", "reactivated_at", "settings", "status", "streak_count", "streak_last_date", "unlocked", "updated_at", "user_id"] as const;
 export type CourseEnrollmentSortField = (typeof courseEnrollmentSortFields)[number];
 
 export const activityCompletionSummarySortFields = ["activity_id", "completed_date", "id", "responses", "step_id"] as const;
@@ -14189,6 +14349,9 @@ export type PlanSortField = (typeof planSortFields)[number];
 
 export const programTestSortFields = ["coach_conversation_id", "created_at", "id", "name", "program_id", "test_user_id", "updated_at"] as const;
 export type ProgramTestSortField = (typeof programTestSortFields)[number];
+
+export const purchaseSortFields = ["amount_cents", "created_at", "currency", "fulfilled_at", "id", "plan_id", "user_id"] as const;
+export type PurchaseSortField = (typeof purchaseSortFields)[number];
 
 export const originsAppsSliderSortFields = ["high_label", "id", "label", "low_label", "max", "min"] as const;
 export type OriginsAppsSliderSortField = (typeof originsAppsSliderSortFields)[number];

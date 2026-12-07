@@ -3,7 +3,7 @@
 
 import { Channel } from "phoenix";
 
-import type { AgentMemoryResourceSchema, AppFilterInput, AppResourceSchema, AppSortField, AppTemplateFilterInput, AppTemplateResourceSchema, AppTemplateSortField, AppVersionFilterInput, AppVersionResourceSchema, AppVersionSortField, AshDate, AshRpcError, AssessmentGraphResourceSchema, AssessmentResponseFilterInput, AssessmentResponseResourceSchema, AssessmentResponseSortField, AuthoringDocumentResourceSchema, ChatBindingFilterInput, ChatBindingResourceSchema, ChatBindingSortField, ChatConfigFilterInput, ChatConfigResourceSchema, ChatConfigSortField, ChatMessageResourceSchema, ChatReplyResourceSchema, ChatSuggestionsResourceSchema, ConditionalPaginatedResult, ConditionalPaginatedResultMixed, ConsentRecordFilterInput, ConsentRecordResourceSchema, ConsentRecordSortField, CourseActivityCompletionResourceSchema, CourseEnrollmentFilterInput, CourseEnrollmentResourceSchema, CourseEnrollmentSortField, CourseEntitlementFilterInput, CourseEntitlementResourceSchema, CourseEntitlementSortField, CoursePersonalizationResourceSchema, DailyBriefingResourceSchema, Decimal, DocumentBlockFilterInput, DocumentBlockResourceSchema, DocumentBlockSortField, DriveConnectionFilterInput, DriveConnectionResourceSchema, DriveConnectionSortField, EnrollmentCompletionsResourceSchema, FeedbackFilterInput, FeedbackResourceSchema, FeedbackSortField, GatedCoursePayloadResourceSchema, GithubConnectionFilterInput, GithubConnectionResourceSchema, GithubConnectionSortField, HomepageCardFilterInput, HomepageCardResourceSchema, HomepageCardSortField, InferResult, LibraryAccessGrantFilterInput, LibraryAccessGrantResourceSchema, LibraryAccessGrantSortField, LibraryFileFilterInput, LibraryFileResourceSchema, LibraryFileSortField, LibraryFilterInput, LibraryResourceSchema, LibrarySortField, OriginEntityFilterInput, OriginEntityResourceSchema, OriginEntitySortField, OriginEntityStaffMembershipFilterInput, OriginEntityStaffMembershipResourceSchema, OriginEntityStaffMembershipSortField, OriginsAppsEdgeInputSchema, OriginsAppsNodeInputSchema, OriginsIdentityAppearanceConfigInputSchema, OriginsIdentityBrandConversationConfigInputSchema, OriginsIdentityBrandThemeInputSchema, OriginsIdentityPublicProfileConfigInputSchema, OriginsIdentitySocialLinkInputSchema, PlanFilterInput, PlanResourceSchema, PlanSortField, PlaylistFilterInput, PlaylistItemFilterInput, PlaylistItemResourceSchema, PlaylistItemSortField, PlaylistResourceSchema, PlaylistSortField, ProgramTestFilterInput, ProgramTestResourceSchema, ProgramTestSortField, PublicConversationFilterInput, PublicConversationResourceSchema, PublicConversationSortField, ResolvedPlaybackResourceSchema, ScrapedWebsiteContentResourceSchema, SetupProgressFilterInput, SetupProgressResourceSchema, SetupProgressSortField, SignInLinkResponseResourceSchema, SocialSignInResponseResourceSchema, SortString, StaffTenantGrantFilterInput, StaffTenantGrantResourceSchema, StaffTenantGrantSortField, StaticRenditionRequestResultResourceSchema, StaticRenditionResourceSchema, TenantFilterInput, TenantResourceSchema, TenantSortField, TurnStateResourceSchema, UUID, UnifiedFieldSelection, UserFilterInput, UserProfileFilterInput, UserProfileResourceSchema, UserProfileSortField, UserResourceSchema, UserSortField, UtcDateTime, UtcDateTimeUsec, ValidationResult, WaitlistEntryFilterInput, WaitlistEntryResourceSchema, WaitlistEntrySortField, WebhookDeliveryFilterInput, WebhookDeliveryResourceSchema, WebhookDeliverySortField, WebhookSubscriptionFilterInput, WebhookSubscriptionResourceSchema, WebhookSubscriptionSortField } from "./ash_types";
+import type { AgentMemoryResourceSchema, AppFilterInput, AppResourceSchema, AppSortField, AppTemplateFilterInput, AppTemplateResourceSchema, AppTemplateSortField, AppVersionFilterInput, AppVersionResourceSchema, AppVersionSortField, AshDate, AshRpcError, AssessmentGraphResourceSchema, AssessmentResponseFilterInput, AssessmentResponseResourceSchema, AssessmentResponseSortField, AuthoringDocumentResourceSchema, ChatBindingFilterInput, ChatBindingResourceSchema, ChatBindingSortField, ChatConfigFilterInput, ChatConfigResourceSchema, ChatConfigSortField, ChatMessageResourceSchema, ChatReplyResourceSchema, ChatSuggestionsResourceSchema, ConditionalPaginatedResult, ConditionalPaginatedResultMixed, ConsentRecordFilterInput, ConsentRecordResourceSchema, ConsentRecordSortField, CourseActivityCompletionResourceSchema, CourseEnrollmentFilterInput, CourseEnrollmentResourceSchema, CourseEnrollmentSortField, CourseEntitlementFilterInput, CourseEntitlementResourceSchema, CourseEntitlementSortField, CoursePersonalizationResourceSchema, DailyBriefingResourceSchema, Decimal, DocumentBlockFilterInput, DocumentBlockResourceSchema, DocumentBlockSortField, DriveConnectionFilterInput, DriveConnectionResourceSchema, DriveConnectionSortField, EnrollmentCompletionsResourceSchema, FeedbackFilterInput, FeedbackResourceSchema, FeedbackSortField, GatedCoursePayloadResourceSchema, GithubConnectionFilterInput, GithubConnectionResourceSchema, GithubConnectionSortField, HomepageCardFilterInput, HomepageCardResourceSchema, HomepageCardSortField, InferResult, LibraryAccessGrantFilterInput, LibraryAccessGrantResourceSchema, LibraryAccessGrantSortField, LibraryFileFilterInput, LibraryFileResourceSchema, LibraryFileSortField, LibraryFilterInput, LibraryResourceSchema, LibrarySortField, OriginEntityFilterInput, OriginEntityResourceSchema, OriginEntitySortField, OriginEntityStaffMembershipFilterInput, OriginEntityStaffMembershipResourceSchema, OriginEntityStaffMembershipSortField, OriginsAppsEdgeInputSchema, OriginsAppsNodeInputSchema, OriginsIdentityAppearanceConfigInputSchema, OriginsIdentityBrandConversationConfigInputSchema, OriginsIdentityBrandThemeInputSchema, OriginsIdentityPublicProfileConfigInputSchema, OriginsIdentitySocialLinkInputSchema, PlanFilterInput, PlanResourceSchema, PlanSortField, PlaylistFilterInput, PlaylistItemFilterInput, PlaylistItemResourceSchema, PlaylistItemSortField, PlaylistResourceSchema, PlaylistSortField, ProgramTestFilterInput, ProgramTestResourceSchema, ProgramTestSortField, PublicConversationFilterInput, PublicConversationResourceSchema, PublicConversationSortField, PurchaseFilterInput, PurchaseResourceSchema, PurchaseSortField, ResolvedPlaybackResourceSchema, ScrapedWebsiteContentResourceSchema, SetupProgressFilterInput, SetupProgressResourceSchema, SetupProgressSortField, SignInLinkResponseResourceSchema, SocialSignInResponseResourceSchema, SortString, StaffTenantGrantFilterInput, StaffTenantGrantResourceSchema, StaffTenantGrantSortField, StaticRenditionRequestResultResourceSchema, StaticRenditionResourceSchema, TenantFilterInput, TenantResourceSchema, TenantSortField, TurnStateResourceSchema, UUID, UnifiedFieldSelection, UserFilterInput, UserProfileFilterInput, UserProfileResourceSchema, UserProfileSortField, UserResourceSchema, UserSortField, UtcDateTime, UtcDateTimeUsec, ValidationResult, WaitlistEntryFilterInput, WaitlistEntryResourceSchema, WaitlistEntrySortField, WebhookDeliveryFilterInput, WebhookDeliveryResourceSchema, WebhookDeliverySortField, WebhookSubscriptionFilterInput, WebhookSubscriptionResourceSchema, WebhookSubscriptionSortField } from "./ash_types";
 export type * from "./ash_types";
 
 // Helper Functions
@@ -916,6 +916,143 @@ export async function record_consent_channel<Fields extends RecordConsentFields 
 }
 
 
+export type RecordConsentForUserInput = {
+  kind: "ai_chat" | "collect" | "custom" | "improve" | "marketing" | "share" | "tos";
+  custom_name?: string | null;
+  granted: boolean;
+  policy_version: string;
+  method: "checkbox" | "settings";
+  text_shown: string;
+  ip?: string | null;
+  user_agent?: string | null;
+  user_id: UUID;
+};
+
+export type RecordConsentForUserFields = UnifiedFieldSelection<ConsentRecordResourceSchema>[];
+
+export type InferRecordConsentForUserResult<
+  Fields extends RecordConsentForUserFields | undefined,
+> = InferResult<ConsentRecordResourceSchema, Fields>;
+
+export type RecordConsentForUserResult<Fields extends RecordConsentForUserFields | undefined = undefined> = | { success: true; data: InferRecordConsentForUserResult<Fields>; }
+| { success: false; errors: AshRpcError[]; }
+
+;
+
+/**
+ * Create a new ConsentRecord
+ *
+ * @ashActionType :create
+ */
+export async function record_consent_for_user<Fields extends RecordConsentForUserFields | undefined = undefined>(
+  config: {
+  tenant?: string;
+  input: RecordConsentForUserInput;
+  fields?: Fields;
+  headers?: Record<string, string>;
+  fetch_options?: RequestInit;
+  custom_fetch?: (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>;
+}
+): Promise<RecordConsentForUserResult<Fields extends undefined ? [] : Fields>> {
+  const payload = {
+    action: "record_consent_for_user",
+    ...(config.tenant !== undefined && { tenant: config.tenant }),
+    input: config.input,
+    ...(config.fields !== undefined && { fields: config.fields })
+  };
+
+  return executeActionRpcRequest<RecordConsentForUserResult<Fields extends undefined ? [] : Fields>>(
+    payload,
+    config
+  );
+}
+
+
+/**
+ * Validate: Create a new ConsentRecord
+ *
+ * @ashActionType :create
+ * @validation true
+ */
+export async function validate_record_consent_for_user(
+  config: {
+  tenant?: string;
+  input: RecordConsentForUserInput;
+  headers?: Record<string, string>;
+  fetch_options?: RequestInit;
+  custom_fetch?: (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>;
+}
+): Promise<ValidationResult> {
+  const payload = {
+    action: "record_consent_for_user",
+    ...(config.tenant !== undefined && { tenant: config.tenant }),
+    input: config.input
+  };
+
+  return executeValidationRpcRequest<ValidationResult>(
+    payload,
+    config
+  );
+}
+
+
+/**
+ * Validate: Create a new ConsentRecord
+ *
+ * @ashActionType :create
+ * @validation true
+ */
+export async function validate_record_consent_for_user_channel(config: {
+  channel: Channel;
+  tenant?: string;
+  input: RecordConsentForUserInput;
+  result_handler: (result: ValidationResult) => void;
+  error_handler?: (error: any) => void;
+  timeout_handler?: () => void;
+  timeout?: number;
+}) {
+  executeValidationChannelPush<ValidationResult>(
+    config.channel,
+    {
+    action: "record_consent_for_user",
+    ...(config.tenant !== undefined && { tenant: config.tenant }),
+    input: config.input
+  },
+    config.timeout,
+    config
+  );
+}
+
+
+/**
+ * Create a new ConsentRecord
+ *
+ * @ashActionType :create
+ */
+export async function record_consent_for_user_channel<Fields extends RecordConsentForUserFields | undefined = undefined>(config: {
+  channel: Channel;
+  tenant?: string;
+  input: RecordConsentForUserInput;
+  fields?: Fields;
+  result_handler: (result: RecordConsentForUserResult<Fields>) => void;
+  error_handler?: (error: any) => void;
+  timeout_handler?: () => void;
+  timeout?: number;
+}) {
+  executeActionChannelPush<RecordConsentForUserResult<Fields>>(
+    config.channel,
+    {
+    action: "record_consent_for_user",
+    ...(config.tenant !== undefined && { tenant: config.tenant }),
+    input: config.input,
+    ...(config.fields !== undefined && { fields: config.fields })
+  },
+    config.timeout,
+    config
+  );
+}
+
+
 export type ListMyTenantGrantsFields = UnifiedFieldSelection<StaffTenantGrantResourceSchema>[];
 export type InferListMyTenantGrantsResult<
   Fields extends ListMyTenantGrantsFields,
@@ -1275,7 +1412,7 @@ export async function get_billing_subscription_channel<Fields extends GetBilling
 
 
 export type CreateBillingCheckoutInput = {
-  price_id: string;
+  plan: "origins_growth_annual" | "origins_growth_monthly" | "origins_scale_annual" | "origins_scale_monthly" | "origins_starter_annual" | "origins_starter_monthly";
   return_path: string;
 };
 
@@ -3074,16 +3211,11 @@ export type CreateAnonymousUserInput = {
 
 export type CreateAnonymousUserFields = UnifiedFieldSelection<UserResourceSchema>[];
 
-export type CreateAnonymousUserMetadata = {
-  token: string;
-};
-
 export type InferCreateAnonymousUserResult<
   Fields extends CreateAnonymousUserFields | undefined,
-  MetadataFields extends ReadonlyArray<keyof CreateAnonymousUserMetadata> = []
 > = InferResult<UserResourceSchema, Fields>;
 
-export type CreateAnonymousUserResult<Fields extends CreateAnonymousUserFields | undefined = undefined, MetadataFields extends ReadonlyArray<keyof CreateAnonymousUserMetadata> = []> = | { success: true; data: InferCreateAnonymousUserResult<Fields>; metadata: Pick<CreateAnonymousUserMetadata, MetadataFields[number]>; }
+export type CreateAnonymousUserResult<Fields extends CreateAnonymousUserFields | undefined = undefined> = | { success: true; data: InferCreateAnonymousUserResult<Fields>; }
 | { success: false; errors: AshRpcError[]; }
 
 ;
@@ -3093,26 +3225,24 @@ export type CreateAnonymousUserResult<Fields extends CreateAnonymousUserFields |
  *
  * @ashActionType :create
  */
-export async function create_anonymous_user<Fields extends CreateAnonymousUserFields | undefined = undefined, MetadataFields extends ReadonlyArray<keyof CreateAnonymousUserMetadata> = []>(
+export async function create_anonymous_user<Fields extends CreateAnonymousUserFields | undefined = undefined>(
   config: {
   tenant?: string;
   input: CreateAnonymousUserInput;
   fields?: Fields;
-  metadata_fields?: MetadataFields;
   headers?: Record<string, string>;
   fetch_options?: RequestInit;
   custom_fetch?: (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>;
 }
-): Promise<CreateAnonymousUserResult<Fields extends undefined ? [] : Fields, MetadataFields>> {
+): Promise<CreateAnonymousUserResult<Fields extends undefined ? [] : Fields>> {
   const payload = {
     action: "create_anonymous_user",
     ...(config.tenant !== undefined && { tenant: config.tenant }),
     input: config.input,
-    ...(config.fields !== undefined && { fields: config.fields }),
-    ...(config.metadata_fields && { metadata_fields: config.metadata_fields })
+    ...(config.fields !== undefined && { fields: config.fields })
   };
 
-  return executeActionRpcRequest<CreateAnonymousUserResult<Fields extends undefined ? [] : Fields, MetadataFields>>(
+  return executeActionRpcRequest<CreateAnonymousUserResult<Fields extends undefined ? [] : Fields>>(
     payload,
     config
   );
@@ -3180,25 +3310,23 @@ export async function validate_create_anonymous_user_channel(config: {
  *
  * @ashActionType :create
  */
-export async function create_anonymous_user_channel<Fields extends CreateAnonymousUserFields | undefined = undefined, MetadataFields extends ReadonlyArray<keyof CreateAnonymousUserMetadata> = []>(config: {
+export async function create_anonymous_user_channel<Fields extends CreateAnonymousUserFields | undefined = undefined>(config: {
   channel: Channel;
   tenant?: string;
   input: CreateAnonymousUserInput;
   fields?: Fields;
-  metadata_fields?: MetadataFields;
-  result_handler: (result: CreateAnonymousUserResult<Fields, MetadataFields>) => void;
+  result_handler: (result: CreateAnonymousUserResult<Fields>) => void;
   error_handler?: (error: any) => void;
   timeout_handler?: () => void;
   timeout?: number;
 }) {
-  executeActionChannelPush<CreateAnonymousUserResult<Fields, MetadataFields>>(
+  executeActionChannelPush<CreateAnonymousUserResult<Fields>>(
     config.channel,
     {
     action: "create_anonymous_user",
     ...(config.tenant !== undefined && { tenant: config.tenant }),
     input: config.input,
-    ...(config.fields !== undefined && { fields: config.fields }),
-    ...(config.metadata_fields && { metadata_fields: config.metadata_fields })
+    ...(config.fields !== undefined && { fields: config.fields })
   },
     config.timeout,
     config
@@ -17610,6 +17738,142 @@ export async function start_program_test_run_channel(config: {
     action: "start_program_test_run",
     ...(config.tenant !== undefined && { tenant: config.tenant }),
     input: config.input
+  },
+    config.timeout,
+    config
+  );
+}
+
+
+export type ListMemberPurchasesInput = {
+  user_id: UUID;
+};
+
+export type ListMemberPurchasesFields = UnifiedFieldSelection<PurchaseResourceSchema>[];
+export type InferListMemberPurchasesResult<
+  Fields extends ListMemberPurchasesFields,
+> = Array<InferResult<PurchaseResourceSchema, Fields>>;
+
+export type ListMemberPurchasesResult<Fields extends ListMemberPurchasesFields> = | { success: true; data: InferListMemberPurchasesResult<Fields>; }
+| { success: false; errors: AshRpcError[]; }
+
+;
+
+/**
+ * Read Purchase records
+ *
+ * @ashActionType :read
+ */
+export async function list_member_purchases<Fields extends ListMemberPurchasesFields>(
+  config: {
+  tenant?: string;
+  input: ListMemberPurchasesInput;
+  fields: Fields;
+  filter?: PurchaseFilterInput;
+  sort?: SortString<PurchaseSortField> | SortString<PurchaseSortField>[];
+  headers?: Record<string, string>;
+  fetch_options?: RequestInit;
+  custom_fetch?: (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>;
+}
+): Promise<ListMemberPurchasesResult<Fields>> {
+  const payload = {
+    action: "list_member_purchases",
+    ...(config.tenant !== undefined && { tenant: config.tenant }),
+    input: config.input,
+    ...(config.fields !== undefined && { fields: config.fields }),
+    ...(config.filter && { filter: config.filter }),
+    ...(config.sort && { sort: Array.isArray(config.sort) ? config.sort.join(",") : config.sort })
+  };
+
+  return executeActionRpcRequest<ListMemberPurchasesResult<Fields>>(
+    payload,
+    config
+  );
+}
+
+
+/**
+ * Validate: Read Purchase records
+ *
+ * @ashActionType :read
+ * @validation true
+ */
+export async function validate_list_member_purchases(
+  config: {
+  tenant?: string;
+  input: ListMemberPurchasesInput;
+  headers?: Record<string, string>;
+  fetch_options?: RequestInit;
+  custom_fetch?: (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>;
+}
+): Promise<ValidationResult> {
+  const payload = {
+    action: "list_member_purchases",
+    ...(config.tenant !== undefined && { tenant: config.tenant }),
+    input: config.input
+  };
+
+  return executeValidationRpcRequest<ValidationResult>(
+    payload,
+    config
+  );
+}
+
+
+/**
+ * Validate: Read Purchase records
+ *
+ * @ashActionType :read
+ * @validation true
+ */
+export async function validate_list_member_purchases_channel(config: {
+  channel: Channel;
+  tenant?: string;
+  input: ListMemberPurchasesInput;
+  result_handler: (result: ValidationResult) => void;
+  error_handler?: (error: any) => void;
+  timeout_handler?: () => void;
+  timeout?: number;
+}) {
+  executeValidationChannelPush<ValidationResult>(
+    config.channel,
+    {
+    action: "list_member_purchases",
+    ...(config.tenant !== undefined && { tenant: config.tenant }),
+    input: config.input
+  },
+    config.timeout,
+    config
+  );
+}
+
+
+/**
+ * Read Purchase records
+ *
+ * @ashActionType :read
+ */
+export async function list_member_purchases_channel<Fields extends ListMemberPurchasesFields>(config: {
+  channel: Channel;
+  tenant?: string;
+  input: ListMemberPurchasesInput;
+  fields: Fields;
+  filter?: PurchaseFilterInput;
+  sort?: SortString<PurchaseSortField> | SortString<PurchaseSortField>[];
+  result_handler: (result: ListMemberPurchasesResult<Fields>) => void;
+  error_handler?: (error: any) => void;
+  timeout_handler?: () => void;
+  timeout?: number;
+}) {
+  executeActionChannelPush<ListMemberPurchasesResult<Fields>>(
+    config.channel,
+    {
+    action: "list_member_purchases",
+    ...(config.tenant !== undefined && { tenant: config.tenant }),
+    input: config.input,
+    ...(config.fields !== undefined && { fields: config.fields }),
+    ...(config.filter && { filter: config.filter }),
+    ...(config.sort && { sort: Array.isArray(config.sort) ? config.sort.join(",") : config.sort })
   },
     config.timeout,
     config

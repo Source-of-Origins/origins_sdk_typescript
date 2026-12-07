@@ -157,6 +157,44 @@
       }
     },
     {
+      "actionType": "create",
+      "deprecated": false,
+      "description": "A tenant's backend files a box for one of its members, e.g. one ticked\nat sign-up before the person has opened their sign-in link.\n",
+      "enableFilter": true,
+      "enableSort": true,
+      "functionName": "record_consent_for_user",
+      "get": false,
+      "input": "required",
+      "namespace": null,
+      "pagination": {
+        "get": false,
+        "keyset": false,
+        "offset": false,
+        "required": false,
+        "supported": false
+      },
+      "resource": "ConsentRecord",
+      "see": [],
+      "types": {
+        "fields": "RecordConsentForUserFields",
+        "inferResult": "InferRecordConsentForUserResult",
+        "input": "RecordConsentForUserInput",
+        "result": "RecordConsentForUserResult"
+      },
+      "variantNames": {
+        "channel": "record_consent_for_user_channel",
+        "validation": "validate_record_consent_for_user",
+        "validationChannel": "validate_record_consent_for_user_channel"
+      },
+      "variants": {
+        "channel": true,
+        "valibot": false,
+        "validation": true,
+        "validationChannel": true,
+        "zod": false
+      }
+    },
+    {
       "actionType": "read",
       "deprecated": false,
       "description": "Active grants for the calling user. Used by the SPA tenant switcher.",
@@ -197,7 +235,7 @@
     {
       "actionType": "action",
       "deprecated": false,
-      "description": "A Stripe Checkout URL subscribing this tenant to the given plan Price.",
+      "description": "A Stripe Checkout URL subscribing this tenant to the given plan.",
       "enableFilter": true,
       "enableSort": true,
       "functionName": "create_billing_checkout",
@@ -762,7 +800,7 @@
     {
       "actionType": "create",
       "deprecated": false,
-      "description": "Provision an anonymous, passwordless user, minted a JWT the browser uses to\nact as a real — if anonymous — principal that owns whatever it creates.\nCreated in a caller-supplied tenant (pass `tenant:`), so ownership reads on\ntenant-scoped resources line up. Mints a token only for a new account: an\nemail that already has a guest account fails with an error on `email`,\none owned by a registered account fails too, and neither mints a token.\nA later `:register_with_password` with the same email\nupgrades the row in place, carrying its data over. An optional\n`display_name` lands in `raw_user_meta_data`, where the `user_profiles`\ntrigger reads it.\n",
+      "description": "Provision an anonymous, passwordless user: a real — if anonymous —\nprincipal that owns whatever it creates. No session comes back; the\nperson gets one by opening their sign-in link.\nCreated in a caller-supplied tenant (pass `tenant:`), so ownership reads on\ntenant-scoped resources line up. An email that already has a guest account\nfails with an error on `email`, and one owned by a registered account fails\ntoo. A later `:register_with_password` with the same email\nupgrades the row in place, carrying its data over. An optional\n`display_name` lands in `raw_user_meta_data`, where the `user_profiles`\ntrigger reads it.\n",
       "enableFilter": true,
       "enableSort": true,
       "functionName": "create_anonymous_user",
@@ -1785,7 +1823,7 @@
     {
       "actionType": "action",
       "deprecated": false,
-      "description": "Public chat with an Origin (brand or avatar) using Letta agents",
+      "description": "Public chat with an Origin (brand or avatar)",
       "enableFilter": true,
       "enableSort": true,
       "functionName": "avatar_public_chat",
@@ -1935,7 +1973,7 @@
     {
       "actionType": "read",
       "deprecated": false,
-      "description": "Find the root conversation for an Origin and user/session (with Letta agent)",
+      "description": "Find the root conversation for an Origin and user/session (with its agent)",
       "enableFilter": true,
       "enableSort": true,
       "functionName": "find_root_conversation",
@@ -2012,7 +2050,7 @@
     {
       "actionType": "action",
       "deprecated": false,
-      "description": "Get conversation history from Letta agent",
+      "description": "Get a conversation's chat history",
       "enableFilter": true,
       "enableSort": true,
       "functionName": "get_conversation_history",
@@ -3400,7 +3438,7 @@
     {
       "actionType": "action",
       "deprecated": false,
-      "description": "Send a chat message to the expert page's persistent Letta agent",
+      "description": "Send a chat message to the expert page's persistent agent",
       "enableFilter": true,
       "enableSort": true,
       "functionName": "send_app_chat_message",
@@ -4985,6 +5023,45 @@
     {
       "actionType": "read",
       "deprecated": false,
+      "description": "One member's payments, oldest first.",
+      "enableFilter": true,
+      "enableSort": true,
+      "functionName": "list_member_purchases",
+      "get": false,
+      "input": "required",
+      "namespace": null,
+      "pagination": {
+        "get": false,
+        "keyset": false,
+        "offset": false,
+        "required": false,
+        "supported": false
+      },
+      "resource": "Purchase",
+      "see": [],
+      "types": {
+        "fields": "ListMemberPurchasesFields",
+        "filterInput": "PurchaseFilterInput",
+        "inferResult": "InferListMemberPurchasesResult",
+        "input": "ListMemberPurchasesInput",
+        "result": "ListMemberPurchasesResult"
+      },
+      "variantNames": {
+        "channel": "list_member_purchases_channel",
+        "validation": "validate_list_member_purchases",
+        "validationChannel": "validate_list_member_purchases_channel"
+      },
+      "variants": {
+        "channel": true,
+        "valibot": false,
+        "validation": true,
+        "validationChannel": true,
+        "zod": false
+      }
+    },
+    {
+      "actionType": "read",
+      "deprecated": false,
       "description": "Read Template records",
       "enableFilter": true,
       "enableSort": true,
@@ -6378,7 +6455,7 @@
     {
       "actionType": "update",
       "deprecated": false,
-      "description": "Update profile config without triggering Letta folder provisioning",
+      "description": "Update only the public profile, appearance, chat config and visibility fields",
       "enableFilter": true,
       "enableSort": true,
       "functionName": "update_origin_entity_profile_config",
@@ -9325,7 +9402,7 @@
       "importPath": "./ash_types"
     }
   },
-  "generatedAt": "2026-11-24",
+  "generatedAt": "2026-12-07",
   "resources": {
     "User": {
       "relationships": {
@@ -9440,6 +9517,11 @@
           "filterable": true,
           "pagination": "none",
           "sortable": true
+        },
+        "libraries": {
+          "filterable": true,
+          "pagination": "keyset",
+          "sortable": true
         }
       }
     },
@@ -9479,7 +9561,13 @@
       "relationships": {}
     },
     "App": {
-      "relationships": {}
+      "relationships": {
+        "programs": {
+          "filterable": true,
+          "pagination": "keyset",
+          "sortable": true
+        }
+      }
     },
     "AppTemplate": {
       "relationships": {}
@@ -9497,6 +9585,9 @@
       "relationships": {}
     },
     "StaffTenantGrant": {
+      "relationships": {}
+    },
+    "Purchase": {
       "relationships": {}
     },
     "MessageAttachment": {
