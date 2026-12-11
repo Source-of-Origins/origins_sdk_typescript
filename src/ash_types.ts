@@ -281,22 +281,24 @@ export type WaitlistEntryAttributesOnlySchema = {
 // ChatMessage Schema
 export type ChatMessageResourceSchema = {
   __type: "Resource";
-  __primitiveFields: "content" | "created_at" | "id" | "role";
+  __primitiveFields: "content" | "created_at" | "id" | "role" | "ui_message_id";
   content: string;
   created_at: string | null;
   id: string;
   role: string;
+  ui_message_id: string | null;
 };
 
 
 
 export type ChatMessageAttributesOnlySchema = {
   __type: "Resource";
-  __primitiveFields: "content" | "created_at" | "id" | "role";
+  __primitiveFields: "content" | "created_at" | "id" | "role" | "ui_message_id";
   content: string;
   created_at: string | null;
   id: string;
   role: string;
+  ui_message_id: string | null;
 };
 
 
@@ -305,6 +307,7 @@ export type ChatMessageInputSchema = {
   created_at?: string | null;
   id: string;
   role: string;
+  ui_message_id?: string | null;
 };
 
 
@@ -415,7 +418,7 @@ export type PublicConversationAttributesOnlySchema = {
 // PublicMessage Schema
 export type PublicMessageResourceSchema = {
   __type: "Resource";
-  __primitiveFields: "content" | "conversation_id" | "created_at" | "id" | "metadata" | "model_used" | "response_time_ms" | "role" | "tokens_used";
+  __primitiveFields: "content" | "conversation_id" | "created_at" | "id" | "metadata" | "model_used" | "response_time_ms" | "role" | "tokens_used" | "ui_message_id";
   content: string | null;
   conversation_id: UUID | null;
   created_at: UtcDateTimeUsec;
@@ -425,6 +428,7 @@ export type PublicMessageResourceSchema = {
   response_time_ms: number | null;
   role: string;
   tokens_used: number | null;
+  ui_message_id: UUID | null;
   conversation: { __type: "Relationship"; __resource: PublicConversationResourceSchema | null; };
   flags: { __type: "Relationship"; __array: true; __resource: MessageFlagResourceSchema; __pagination: "mixed"; __filterInput: MessageFlagFilterInput; __sortField: MessageFlagSortField; };
 };
@@ -433,7 +437,7 @@ export type PublicMessageResourceSchema = {
 
 export type PublicMessageAttributesOnlySchema = {
   __type: "Resource";
-  __primitiveFields: "content" | "conversation_id" | "created_at" | "id" | "metadata" | "model_used" | "response_time_ms" | "role" | "tokens_used";
+  __primitiveFields: "content" | "conversation_id" | "created_at" | "id" | "metadata" | "model_used" | "response_time_ms" | "role" | "tokens_used" | "ui_message_id";
   content: string | null;
   conversation_id: UUID | null;
   created_at: UtcDateTimeUsec;
@@ -443,6 +447,7 @@ export type PublicMessageAttributesOnlySchema = {
   response_time_ms: number | null;
   role: string;
   tokens_used: number | null;
+  ui_message_id: UUID | null;
 };
 
 
@@ -505,6 +510,22 @@ export type MessageFlagAttributesOnlySchema = {
 };
 
 
+// SystemReminder Schema
+export type SystemReminderResourceSchema = {
+  __type: "Resource";
+  __primitiveFields: "id";
+  id: UUID;
+};
+
+
+
+export type SystemReminderAttributesOnlySchema = {
+  __type: "Resource";
+  __primitiveFields: "id";
+  id: UUID;
+};
+
+
 // TurnState Schema
 export type TurnStateResourceSchema = {
   __type: "Resource";
@@ -552,7 +573,8 @@ export type AgentMemoryAttributesOnlySchema = {
 // App Schema
 export type AppResourceSchema = {
   __type: "Resource";
-  __primitiveFields: "cover_image_url" | "created_at" | "generation_error" | "generation_format" | "generation_prompt" | "generation_status" | "has_agent_state" | "id" | "is_published" | "markdoc_content" | "meta" | "origin_entity_id" | "page_type" | "slug" | "source" | "title" | "updated_at";
+  __primitiveFields: "content_size" | "cover_image_url" | "created_at" | "generation_error" | "generation_format" | "generation_prompt" | "generation_status" | "has_agent_state" | "id" | "is_published" | "markdoc_content" | "meta" | "origin_entity_id" | "page_type" | "slug" | "source" | "source_libraries" | "title" | "unlocked" | "updated_at";
+  content_size: number | null;
   cover_image_url: string | null;
   created_at: UtcDateTimeUsec;
   generation_error: string | null;
@@ -568,15 +590,20 @@ export type AppResourceSchema = {
   page_type: string;
   slug: string;
   source: string;
+  source_libraries: Array<string> | null;
   title: string | null;
+  unlocked: boolean | null;
   updated_at: UtcDateTimeUsec;
   agent_public: {name: string | null, welcome_message: string | null, starters: Array<string> | null, __type: "TypedMap", __primitiveFields: "name" | "welcome_message" | "starters"} | null;
   assessment_graph: { __type: "Relationship"; __resource: AssessmentGraphResourceSchema | null; };
   authoring_document: { __type: "Relationship"; __resource: AuthoringDocumentResourceSchema | null; };
   example_briefing: { __type: "Relationship"; __resource: DailyBriefingResourceSchema | null; };
   generation_history: { __type: "ComplexCalculation"; __returnType: Array<GenerationHistoryEntryResourceSchema> | null; __args: { limit?: number | null; before?: string | null }; };
+  courses: { __type: "Relationship"; __array: true; __resource: AppResourceSchema; __pagination: "keyset"; __filterInput: AppFilterInput; __sortField: AppSortField; };
+  enrollments: { __type: "Relationship"; __array: true; __resource: CourseEnrollmentResourceSchema; __filterInput: CourseEnrollmentFilterInput; __sortField: CourseEnrollmentSortField; };
   origin_entity: { __type: "Relationship"; __resource: OriginEntityResourceSchema; };
   programs: { __type: "Relationship"; __array: true; __resource: AppResourceSchema; __pagination: "keyset"; __filterInput: AppFilterInput; __sortField: AppSortField; };
+  routed_course: { __type: "Relationship"; __resource: AppResourceSchema | null; };
 };
 
 
@@ -1426,7 +1453,7 @@ export type CourseActivityCompletionAttributesOnlySchema = {
 // CourseEnrollment Schema
 export type CourseEnrollmentResourceSchema = {
   __type: "Resource";
-  __primitiveFields: "app_id" | "assessment_answers" | "character_id" | "created_at" | "current_personalization_id" | "current_phase_id" | "current_phase_started_at" | "current_session_id" | "enrolled_at" | "entered_session_ids" | "id" | "reactivated_at" | "settings" | "status" | "streak_count" | "streak_last_date" | "unlocked" | "updated_at" | "user_id";
+  __primitiveFields: "app_id" | "assessment_answers" | "character_id" | "created_at" | "current_personalization_id" | "current_phase_id" | "current_phase_started_at" | "current_session_id" | "enrolled_at" | "entered_session_ids" | "id" | "program_created_at" | "reactivated_at" | "settings" | "status" | "streak_count" | "streak_last_date" | "unlocked" | "updated_at" | "user_id";
   app_id: UUID;
   assessment_answers: Record<string, any> | null;
   character_id: UUID;
@@ -1438,6 +1465,7 @@ export type CourseEnrollmentResourceSchema = {
   enrolled_at: UtcDateTime | null;
   entered_session_ids: Array<string>;
   id: UUID;
+  program_created_at: UtcDateTimeUsec | null;
   reactivated_at: UtcDateTime | null;
   settings: Record<string, any> | null;
   status: "active" | "completed" | "not_started" | "paused" | "reactivated";
@@ -4471,6 +4499,20 @@ export type ChatMessageFilterInput = {
     string_starts_with?: string;
   };
 
+  ui_message_id?: {
+    is_nil?: boolean;
+    eq?: string;
+    not_eq?: string;
+    in?: Array<string>;
+    less_than?: string;
+    greater_than?: string;
+    less_than_or_equal?: string;
+    greater_than_or_equal?: string;
+    contains?: string;
+    string_ends_with?: string;
+    string_starts_with?: string;
+  };
+
 
 };
 export type ChatReplyFilterInput = {
@@ -4861,6 +4903,17 @@ export type PublicMessageFilterInput = {
     greater_than_or_equal?: number;
   };
 
+  ui_message_id?: {
+    is_nil?: boolean;
+    eq?: UUID;
+    not_eq?: UUID;
+    in?: Array<UUID>;
+    less_than?: UUID;
+    greater_than?: UUID;
+    less_than_or_equal?: UUID;
+    greater_than_or_equal?: UUID;
+  };
+
   conversation?: PublicConversationFilterInput;
 
   flags?: MessageFlagFilterInput;
@@ -5048,6 +5101,23 @@ export type MessageFlagFilterInput = {
   message?: PublicMessageFilterInput;
 
 };
+export type SystemReminderFilterInput = {
+  and?: Array<SystemReminderFilterInput>;
+  or?: Array<SystemReminderFilterInput>;
+  not?: Array<SystemReminderFilterInput>;
+
+  id?: {
+    eq?: UUID;
+    not_eq?: UUID;
+    in?: Array<UUID>;
+    less_than?: UUID;
+    greater_than?: UUID;
+    less_than_or_equal?: UUID;
+    greater_than_or_equal?: UUID;
+  };
+
+
+};
 export type TurnStateFilterInput = {
   and?: Array<TurnStateFilterInput>;
   or?: Array<TurnStateFilterInput>;
@@ -5155,6 +5225,17 @@ export type AppFilterInput = {
     greater_than?: AuthoringDocumentResourceSchema;
     less_than_or_equal?: AuthoringDocumentResourceSchema;
     greater_than_or_equal?: AuthoringDocumentResourceSchema;
+  };
+
+  content_size?: {
+    is_nil?: boolean;
+    eq?: number;
+    not_eq?: number;
+    in?: Array<number>;
+    less_than?: number;
+    greater_than?: number;
+    less_than_or_equal?: number;
+    greater_than_or_equal?: number;
   };
 
   cover_image_url?: {
@@ -5367,6 +5448,13 @@ export type AppFilterInput = {
     string_starts_with?: string;
   };
 
+  unlocked?: {
+    is_nil?: boolean;
+    eq?: boolean;
+    not_eq?: boolean;
+    in?: Array<boolean>;
+  };
+
   updated_at?: {
     eq?: UtcDateTimeUsec;
     not_eq?: UtcDateTimeUsec;
@@ -5376,6 +5464,10 @@ export type AppFilterInput = {
     less_than_or_equal?: UtcDateTimeUsec;
     greater_than_or_equal?: UtcDateTimeUsec;
   };
+
+  courses?: AppFilterInput;
+
+  enrollments?: CourseEnrollmentFilterInput;
 
   origin_entity?: OriginEntityFilterInput;
 
@@ -7432,6 +7524,17 @@ export type CourseEnrollmentFilterInput = {
     greater_than?: UUID;
     less_than_or_equal?: UUID;
     greater_than_or_equal?: UUID;
+  };
+
+  program_created_at?: {
+    is_nil?: boolean;
+    eq?: UtcDateTimeUsec;
+    not_eq?: UtcDateTimeUsec;
+    in?: Array<UtcDateTimeUsec>;
+    less_than?: UtcDateTimeUsec;
+    greater_than?: UtcDateTimeUsec;
+    less_than_or_equal?: UtcDateTimeUsec;
+    greater_than_or_equal?: UtcDateTimeUsec;
   };
 
   reactivated_at?: {
@@ -13953,7 +14056,7 @@ export type SocialSignInResponseFilterField = (typeof socialSignInResponseFilter
 export const waitlistEntryFilterFields = ["approved_by", "company_name", "created_at", "email", "expires_at", "full_name", "id", "interest_areas", "invitation_token", "invited_at", "message", "metadata", "role", "source", "status", "updated_at"] as const;
 export type WaitlistEntryFilterField = (typeof waitlistEntryFilterFields)[number];
 
-export const chatMessageFilterFields = ["content", "created_at", "id", "role"] as const;
+export const chatMessageFilterFields = ["content", "created_at", "id", "role", "ui_message_id"] as const;
 export type ChatMessageFilterField = (typeof chatMessageFilterFields)[number];
 
 export const chatReplyFilterFields = ["conversation_id", "data", "response"] as const;
@@ -13965,7 +14068,7 @@ export type ChatSuggestionsFilterField = (typeof chatSuggestionsFilterFields)[nu
 export const publicConversationFilterFields = ["channel", "closed_at", "created_at", "has_agent_state", "id", "is_root", "last_message_at", "message_count", "metadata", "origin_entity_id", "phone_number", "root_conversation_id", "sms_opt_in", "started_at", "status", "updated_at", "user_email", "user_id", "user_name", "memories", "messages", "origin_entity", "root_conversation", "threads", "user"] as const;
 export type PublicConversationFilterField = (typeof publicConversationFilterFields)[number];
 
-export const publicMessageFilterFields = ["content", "conversation_id", "created_at", "id", "metadata", "model_used", "response_time_ms", "role", "tokens_used", "conversation", "flags"] as const;
+export const publicMessageFilterFields = ["content", "conversation_id", "created_at", "id", "metadata", "model_used", "response_time_ms", "role", "tokens_used", "ui_message_id", "conversation", "flags"] as const;
 export type PublicMessageFilterField = (typeof publicMessageFilterFields)[number];
 
 export const messageAttachmentFilterFields = ["created_at", "file_name", "file_size", "file_type", "id", "message_id", "parsed_content", "pending_message_id", "storage_path"] as const;
@@ -13974,13 +14077,16 @@ export type MessageAttachmentFilterField = (typeof messageAttachmentFilterFields
 export const messageFlagFilterFields = ["created_at", "guardrail", "id", "message_id", "reviewed_at", "type", "message"] as const;
 export type MessageFlagFilterField = (typeof messageFlagFilterFields)[number];
 
+export const systemReminderFilterFields = ["id"] as const;
+export type SystemReminderFilterField = (typeof systemReminderFilterFields)[number];
+
 export const turnStateFilterFields = ["running", "stale_at"] as const;
 export type TurnStateFilterField = (typeof turnStateFilterFields)[number];
 
 export const agentMemoryFilterFields = ["id", "label", "value"] as const;
 export type AgentMemoryFilterField = (typeof agentMemoryFilterFields)[number];
 
-export const appFilterFields = ["agent_public", "assessment_graph", "authoring_document", "cover_image_url", "created_at", "example_briefing", "generation_error", "generation_format", "generation_history", "generation_prompt", "generation_status", "has_agent_state", "id", "is_published", "markdoc_content", "meta", "origin_entity_id", "page_type", "slug", "source", "title", "updated_at", "origin_entity", "programs"] as const;
+export const appFilterFields = ["agent_public", "assessment_graph", "authoring_document", "content_size", "cover_image_url", "created_at", "example_briefing", "generation_error", "generation_format", "generation_history", "generation_prompt", "generation_status", "has_agent_state", "id", "is_published", "markdoc_content", "meta", "origin_entity_id", "page_type", "slug", "source", "title", "unlocked", "updated_at", "courses", "enrollments", "origin_entity", "programs"] as const;
 export type AppFilterField = (typeof appFilterFields)[number];
 
 export const assessmentGraphFilterFields = ["edges", "nodes", "start_node"] as const;
@@ -14049,7 +14155,7 @@ export type CourseUnlocksWhenFilterField = (typeof courseUnlocksWhenFilterFields
 export const courseActivityCompletionFilterFields = ["activity_id", "attachments", "completed_date", "created_at", "duration_seconds", "enrollment_id", "id", "notes", "responses", "step_id", "updated_at", "enrollment"] as const;
 export type CourseActivityCompletionFilterField = (typeof courseActivityCompletionFilterFields)[number];
 
-export const courseEnrollmentFilterFields = ["app_id", "assessment_answers", "character_id", "course", "created_at", "current_personalization_id", "current_phase_id", "current_phase_started_at", "current_session_id", "enrolled_at", "entered_session_ids", "id", "reactivated_at", "settings", "status", "streak_count", "streak_last_date", "unlocked", "updated_at", "user_id", "activity_completions", "app", "character", "libraries", "user"] as const;
+export const courseEnrollmentFilterFields = ["app_id", "assessment_answers", "character_id", "course", "created_at", "current_personalization_id", "current_phase_id", "current_phase_started_at", "current_session_id", "enrolled_at", "entered_session_ids", "id", "program_created_at", "reactivated_at", "settings", "status", "streak_count", "streak_last_date", "unlocked", "updated_at", "user_id", "activity_completions", "app", "character", "libraries", "user"] as const;
 export type CourseEnrollmentFilterField = (typeof courseEnrollmentFilterFields)[number];
 
 export const activityCompletionSummaryFilterFields = ["activity_id", "completed_date", "id", "responses", "step_id"] as const;
@@ -14215,7 +14321,7 @@ export type SocialSignInResponseSortField = (typeof socialSignInResponseSortFiel
 export const waitlistEntrySortFields = ["approved_by", "company_name", "created_at", "email", "expires_at", "full_name", "id", "interest_areas", "invitation_token", "invited_at", "message", "metadata", "role", "source", "status", "updated_at"] as const;
 export type WaitlistEntrySortField = (typeof waitlistEntrySortFields)[number];
 
-export const chatMessageSortFields = ["content", "created_at", "id", "role"] as const;
+export const chatMessageSortFields = ["content", "created_at", "id", "role", "ui_message_id"] as const;
 export type ChatMessageSortField = (typeof chatMessageSortFields)[number];
 
 export const chatReplySortFields = ["conversation_id", "data", "response"] as const;
@@ -14227,7 +14333,7 @@ export type ChatSuggestionsSortField = (typeof chatSuggestionsSortFields)[number
 export const publicConversationSortFields = ["channel", "closed_at", "created_at", "has_agent_state", "id", "is_root", "last_message_at", "message_count", "metadata", "origin_entity_id", "phone_number", "root_conversation_id", "sms_opt_in", "started_at", "status", "updated_at", "user_email", "user_id", "user_name"] as const;
 export type PublicConversationSortField = (typeof publicConversationSortFields)[number];
 
-export const publicMessageSortFields = ["content", "conversation_id", "created_at", "id", "metadata", "model_used", "response_time_ms", "role", "tokens_used"] as const;
+export const publicMessageSortFields = ["content", "conversation_id", "created_at", "id", "metadata", "model_used", "response_time_ms", "role", "tokens_used", "ui_message_id"] as const;
 export type PublicMessageSortField = (typeof publicMessageSortFields)[number];
 
 export const messageAttachmentSortFields = ["created_at", "file_name", "file_size", "file_type", "id", "message_id", "parsed_content", "pending_message_id", "storage_path"] as const;
@@ -14236,13 +14342,16 @@ export type MessageAttachmentSortField = (typeof messageAttachmentSortFields)[nu
 export const messageFlagSortFields = ["created_at", "guardrail", "id", "message_id", "reviewed_at", "type"] as const;
 export type MessageFlagSortField = (typeof messageFlagSortFields)[number];
 
+export const systemReminderSortFields = ["id"] as const;
+export type SystemReminderSortField = (typeof systemReminderSortFields)[number];
+
 export const turnStateSortFields = ["running", "stale_at"] as const;
 export type TurnStateSortField = (typeof turnStateSortFields)[number];
 
 export const agentMemorySortFields = ["id", "label", "value"] as const;
 export type AgentMemorySortField = (typeof agentMemorySortFields)[number];
 
-export const appSortFields = ["agent_public", "assessment_graph", "authoring_document", "cover_image_url", "created_at", "example_briefing", "generation_error", "generation_format", "generation_history", "generation_prompt", "generation_status", "has_agent_state", "id", "is_published", "markdoc_content", "meta", "origin_entity_id", "page_type", "slug", "source", "title", "updated_at"] as const;
+export const appSortFields = ["agent_public", "assessment_graph", "authoring_document", "content_size", "cover_image_url", "created_at", "example_briefing", "generation_error", "generation_format", "generation_history", "generation_prompt", "generation_status", "has_agent_state", "id", "is_published", "markdoc_content", "meta", "origin_entity_id", "page_type", "slug", "source", "title", "unlocked", "updated_at"] as const;
 export type AppSortField = (typeof appSortFields)[number];
 
 export const assessmentGraphSortFields = ["edges", "nodes", "start_node"] as const;
@@ -14311,7 +14420,7 @@ export type CourseUnlocksWhenSortField = (typeof courseUnlocksWhenSortFields)[nu
 export const courseActivityCompletionSortFields = ["activity_id", "attachments", "completed_date", "created_at", "duration_seconds", "enrollment_id", "id", "notes", "responses", "step_id", "updated_at"] as const;
 export type CourseActivityCompletionSortField = (typeof courseActivityCompletionSortFields)[number];
 
-export const courseEnrollmentSortFields = ["app_id", "assessment_answers", "character_id", "course", "created_at", "current_personalization_id", "current_phase_id", "current_phase_started_at", "current_session_id", "enrolled_at", "entered_session_ids", "id", "reactivated_at", "settings", "status", "streak_count", "streak_last_date", "unlocked", "updated_at", "user_id"] as const;
+export const courseEnrollmentSortFields = ["app_id", "assessment_answers", "character_id", "course", "created_at", "current_personalization_id", "current_phase_id", "current_phase_started_at", "current_session_id", "enrolled_at", "entered_session_ids", "id", "program_created_at", "reactivated_at", "settings", "status", "streak_count", "streak_last_date", "unlocked", "updated_at", "user_id"] as const;
 export type CourseEnrollmentSortField = (typeof courseEnrollmentSortFields)[number];
 
 export const activityCompletionSummarySortFields = ["activity_id", "completed_date", "id", "responses", "step_id"] as const;
@@ -15029,13 +15138,7 @@ export type ValidationResult =
 
 
 
-export type ChatStreamBlockedPayload = {ref: number, text: string};
-export type ChatStreamChunkPayload = {ref: number, text: string};
-export type ChatStreamCompletePayload = {ref: number, text: string, conversation_id: UUID};
-export type ChatStreamErrorPayload = {ref: number, error: string};
-export type ChatStreamIntermediatePayload = {ref: number, text: string};
-export type ChatStreamStartPayload = {ref: number, conversation_id: UUID};
-export type ChatStreamStatusPayload = {ref: number, status: string, tool_name: string | null};
+export type ChatStreamPartPayload = {ref: number, chunk: Record<string, any>};
 
 // Channel types for OriginsWeb.AshTypescriptRpcChannel
 
@@ -15048,13 +15151,7 @@ export type AshTypescriptRpcChannel = {
 };
 
 export type AshTypescriptRpcChannelEvents = {
-  chat_stream_blocked: ChatStreamBlockedPayload;
-  chat_stream_chunk: ChatStreamChunkPayload;
-  chat_stream_complete: ChatStreamCompletePayload;
-  chat_stream_error: ChatStreamErrorPayload;
-  chat_stream_intermediate: ChatStreamIntermediatePayload;
-  chat_stream_start: ChatStreamStartPayload;
-  chat_stream_status: ChatStreamStatusPayload;
+  chat_stream_part: ChatStreamPartPayload;
 };
 
 export type AshTypescriptRpcChannelHandlers = {

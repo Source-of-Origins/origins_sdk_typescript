@@ -2425,6 +2425,44 @@
       }
     },
     {
+      "actionType": "create",
+      "deprecated": false,
+      "description": "Queue one line for a learner's next coach turn on an origin.",
+      "enableFilter": true,
+      "enableSort": true,
+      "functionName": "enqueue_system_reminder",
+      "get": false,
+      "input": "required",
+      "namespace": null,
+      "pagination": {
+        "get": false,
+        "keyset": false,
+        "offset": false,
+        "required": false,
+        "supported": false
+      },
+      "resource": "SystemReminder",
+      "see": [],
+      "types": {
+        "fields": "EnqueueSystemReminderFields",
+        "inferResult": "InferEnqueueSystemReminderResult",
+        "input": "EnqueueSystemReminderInput",
+        "result": "EnqueueSystemReminderResult"
+      },
+      "variantNames": {
+        "channel": "enqueue_system_reminder_channel",
+        "validation": "validate_enqueue_system_reminder",
+        "validationChannel": "validate_enqueue_system_reminder_channel"
+      },
+      "variants": {
+        "channel": true,
+        "valibot": false,
+        "validation": true,
+        "validationChannel": true,
+        "zod": false
+      }
+    },
+    {
       "actionType": "destroy",
       "deprecated": false,
       "description": "Delete a Block",
@@ -2712,42 +2750,6 @@
         "channel": "duplicate_app_channel",
         "validation": "validate_duplicate_app",
         "validationChannel": "validate_duplicate_app_channel"
-      },
-      "variants": {
-        "channel": true,
-        "valibot": false,
-        "validation": true,
-        "validationChannel": true,
-        "zod": false
-      }
-    },
-    {
-      "actionType": "action",
-      "deprecated": false,
-      "description": "Execute generic action on App",
-      "enableFilter": true,
-      "enableSort": true,
-      "functionName": "for_user_personalized",
-      "get": false,
-      "input": "required",
-      "namespace": null,
-      "pagination": {
-        "get": false,
-        "keyset": false,
-        "offset": false,
-        "required": false,
-        "supported": false
-      },
-      "resource": "App",
-      "see": [],
-      "types": {
-        "input": "ForUserPersonalizedInput",
-        "result": "ForUserPersonalizedResult"
-      },
-      "variantNames": {
-        "channel": "for_user_personalized_channel",
-        "validation": "validate_for_user_personalized",
-        "validationChannel": "validate_for_user_personalized_channel"
       },
       "variants": {
         "channel": true,
@@ -9402,7 +9404,7 @@
       "importPath": "./ash_types"
     }
   },
-  "generatedAt": "2026-12-07",
+  "generatedAt": "2026-12-11",
   "resources": {
     "User": {
       "relationships": {
@@ -9452,6 +9454,9 @@
       "relationships": {}
     },
     "DriveConnection": {
+      "relationships": {}
+    },
+    "SystemReminder": {
       "relationships": {}
     },
     "AppVersion": {
@@ -9562,6 +9567,16 @@
     },
     "App": {
       "relationships": {
+        "courses": {
+          "filterable": true,
+          "pagination": "keyset",
+          "sortable": true
+        },
+        "enrollments": {
+          "filterable": true,
+          "pagination": "none",
+          "sortable": true
+        },
         "programs": {
           "filterable": true,
           "pagination": "keyset",

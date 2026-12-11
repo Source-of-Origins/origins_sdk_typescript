@@ -3,7 +3,7 @@
 
 import { Channel } from "phoenix";
 
-import type { AgentMemoryResourceSchema, AppFilterInput, AppResourceSchema, AppSortField, AppTemplateFilterInput, AppTemplateResourceSchema, AppTemplateSortField, AppVersionFilterInput, AppVersionResourceSchema, AppVersionSortField, AshDate, AshRpcError, AssessmentGraphResourceSchema, AssessmentResponseFilterInput, AssessmentResponseResourceSchema, AssessmentResponseSortField, AuthoringDocumentResourceSchema, ChatBindingFilterInput, ChatBindingResourceSchema, ChatBindingSortField, ChatConfigFilterInput, ChatConfigResourceSchema, ChatConfigSortField, ChatMessageResourceSchema, ChatReplyResourceSchema, ChatSuggestionsResourceSchema, ConditionalPaginatedResult, ConditionalPaginatedResultMixed, ConsentRecordFilterInput, ConsentRecordResourceSchema, ConsentRecordSortField, CourseActivityCompletionResourceSchema, CourseEnrollmentFilterInput, CourseEnrollmentResourceSchema, CourseEnrollmentSortField, CourseEntitlementFilterInput, CourseEntitlementResourceSchema, CourseEntitlementSortField, CoursePersonalizationResourceSchema, DailyBriefingResourceSchema, Decimal, DocumentBlockFilterInput, DocumentBlockResourceSchema, DocumentBlockSortField, DriveConnectionFilterInput, DriveConnectionResourceSchema, DriveConnectionSortField, EnrollmentCompletionsResourceSchema, FeedbackFilterInput, FeedbackResourceSchema, FeedbackSortField, GatedCoursePayloadResourceSchema, GithubConnectionFilterInput, GithubConnectionResourceSchema, GithubConnectionSortField, HomepageCardFilterInput, HomepageCardResourceSchema, HomepageCardSortField, InferResult, LibraryAccessGrantFilterInput, LibraryAccessGrantResourceSchema, LibraryAccessGrantSortField, LibraryFileFilterInput, LibraryFileResourceSchema, LibraryFileSortField, LibraryFilterInput, LibraryResourceSchema, LibrarySortField, OriginEntityFilterInput, OriginEntityResourceSchema, OriginEntitySortField, OriginEntityStaffMembershipFilterInput, OriginEntityStaffMembershipResourceSchema, OriginEntityStaffMembershipSortField, OriginsAppsEdgeInputSchema, OriginsAppsNodeInputSchema, OriginsIdentityAppearanceConfigInputSchema, OriginsIdentityBrandConversationConfigInputSchema, OriginsIdentityBrandThemeInputSchema, OriginsIdentityPublicProfileConfigInputSchema, OriginsIdentitySocialLinkInputSchema, PlanFilterInput, PlanResourceSchema, PlanSortField, PlaylistFilterInput, PlaylistItemFilterInput, PlaylistItemResourceSchema, PlaylistItemSortField, PlaylistResourceSchema, PlaylistSortField, ProgramTestFilterInput, ProgramTestResourceSchema, ProgramTestSortField, PublicConversationFilterInput, PublicConversationResourceSchema, PublicConversationSortField, PurchaseFilterInput, PurchaseResourceSchema, PurchaseSortField, ResolvedPlaybackResourceSchema, ScrapedWebsiteContentResourceSchema, SetupProgressFilterInput, SetupProgressResourceSchema, SetupProgressSortField, SignInLinkResponseResourceSchema, SocialSignInResponseResourceSchema, SortString, StaffTenantGrantFilterInput, StaffTenantGrantResourceSchema, StaffTenantGrantSortField, StaticRenditionRequestResultResourceSchema, StaticRenditionResourceSchema, TenantFilterInput, TenantResourceSchema, TenantSortField, TurnStateResourceSchema, UUID, UnifiedFieldSelection, UserFilterInput, UserProfileFilterInput, UserProfileResourceSchema, UserProfileSortField, UserResourceSchema, UserSortField, UtcDateTime, UtcDateTimeUsec, ValidationResult, WaitlistEntryFilterInput, WaitlistEntryResourceSchema, WaitlistEntrySortField, WebhookDeliveryFilterInput, WebhookDeliveryResourceSchema, WebhookDeliverySortField, WebhookSubscriptionFilterInput, WebhookSubscriptionResourceSchema, WebhookSubscriptionSortField } from "./ash_types";
+import type { AgentMemoryResourceSchema, AppFilterInput, AppResourceSchema, AppSortField, AppTemplateFilterInput, AppTemplateResourceSchema, AppTemplateSortField, AppVersionFilterInput, AppVersionResourceSchema, AppVersionSortField, AshDate, AshRpcError, AssessmentGraphResourceSchema, AssessmentResponseFilterInput, AssessmentResponseResourceSchema, AssessmentResponseSortField, AuthoringDocumentResourceSchema, ChatBindingFilterInput, ChatBindingResourceSchema, ChatBindingSortField, ChatConfigFilterInput, ChatConfigResourceSchema, ChatConfigSortField, ChatMessageResourceSchema, ChatReplyResourceSchema, ChatSuggestionsResourceSchema, ConditionalPaginatedResult, ConditionalPaginatedResultMixed, ConsentRecordFilterInput, ConsentRecordResourceSchema, ConsentRecordSortField, CourseActivityCompletionResourceSchema, CourseEnrollmentFilterInput, CourseEnrollmentResourceSchema, CourseEnrollmentSortField, CourseEntitlementFilterInput, CourseEntitlementResourceSchema, CourseEntitlementSortField, CoursePersonalizationResourceSchema, DailyBriefingResourceSchema, Decimal, DocumentBlockFilterInput, DocumentBlockResourceSchema, DocumentBlockSortField, DriveConnectionFilterInput, DriveConnectionResourceSchema, DriveConnectionSortField, EnrollmentCompletionsResourceSchema, FeedbackFilterInput, FeedbackResourceSchema, FeedbackSortField, GatedCoursePayloadResourceSchema, GithubConnectionFilterInput, GithubConnectionResourceSchema, GithubConnectionSortField, HomepageCardFilterInput, HomepageCardResourceSchema, HomepageCardSortField, InferResult, LibraryAccessGrantFilterInput, LibraryAccessGrantResourceSchema, LibraryAccessGrantSortField, LibraryFileFilterInput, LibraryFileResourceSchema, LibraryFileSortField, LibraryFilterInput, LibraryResourceSchema, LibrarySortField, OriginEntityFilterInput, OriginEntityResourceSchema, OriginEntitySortField, OriginEntityStaffMembershipFilterInput, OriginEntityStaffMembershipResourceSchema, OriginEntityStaffMembershipSortField, OriginsAppsEdgeInputSchema, OriginsAppsNodeInputSchema, OriginsIdentityAppearanceConfigInputSchema, OriginsIdentityBrandConversationConfigInputSchema, OriginsIdentityBrandThemeInputSchema, OriginsIdentityPublicProfileConfigInputSchema, OriginsIdentitySocialLinkInputSchema, PlanFilterInput, PlanResourceSchema, PlanSortField, PlaylistFilterInput, PlaylistItemFilterInput, PlaylistItemResourceSchema, PlaylistItemSortField, PlaylistResourceSchema, PlaylistSortField, ProgramTestFilterInput, ProgramTestResourceSchema, ProgramTestSortField, PublicConversationFilterInput, PublicConversationResourceSchema, PublicConversationSortField, PurchaseFilterInput, PurchaseResourceSchema, PurchaseSortField, ResolvedPlaybackResourceSchema, ScrapedWebsiteContentResourceSchema, SetupProgressFilterInput, SetupProgressResourceSchema, SetupProgressSortField, SignInLinkResponseResourceSchema, SocialSignInResponseResourceSchema, SortString, StaffTenantGrantFilterInput, StaffTenantGrantResourceSchema, StaffTenantGrantSortField, StaticRenditionRequestResultResourceSchema, StaticRenditionResourceSchema, SystemReminderResourceSchema, TenantFilterInput, TenantResourceSchema, TenantSortField, TurnStateResourceSchema, UUID, UnifiedFieldSelection, UserFilterInput, UserProfileFilterInput, UserProfileResourceSchema, UserProfileSortField, UserResourceSchema, UserSortField, UtcDateTime, UtcDateTimeUsec, ValidationResult, WaitlistEntryFilterInput, WaitlistEntryResourceSchema, WaitlistEntrySortField, WebhookDeliveryFilterInput, WebhookDeliveryResourceSchema, WebhookDeliverySortField, WebhookSubscriptionFilterInput, WebhookSubscriptionResourceSchema, WebhookSubscriptionSortField } from "./ash_types";
 export type * from "./ash_types";
 
 // Helper Functions
@@ -8765,6 +8765,138 @@ export async function mark_conversation_reviewed_channel(config: {
 }
 
 
+export type EnqueueSystemReminderInput = {
+  user_id: UUID;
+  origin_entity_id: UUID;
+  kind: string;
+  text: string;
+};
+
+export type EnqueueSystemReminderFields = UnifiedFieldSelection<SystemReminderResourceSchema>[];
+
+export type InferEnqueueSystemReminderResult<
+  Fields extends EnqueueSystemReminderFields | undefined,
+> = InferResult<SystemReminderResourceSchema, Fields>;
+
+export type EnqueueSystemReminderResult<Fields extends EnqueueSystemReminderFields | undefined = undefined> = | { success: true; data: InferEnqueueSystemReminderResult<Fields>; }
+| { success: false; errors: AshRpcError[]; }
+
+;
+
+/**
+ * Create a new SystemReminder
+ *
+ * @ashActionType :create
+ */
+export async function enqueue_system_reminder<Fields extends EnqueueSystemReminderFields | undefined = undefined>(
+  config: {
+  tenant?: string;
+  input: EnqueueSystemReminderInput;
+  fields?: Fields;
+  headers?: Record<string, string>;
+  fetch_options?: RequestInit;
+  custom_fetch?: (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>;
+}
+): Promise<EnqueueSystemReminderResult<Fields extends undefined ? [] : Fields>> {
+  const payload = {
+    action: "enqueue_system_reminder",
+    ...(config.tenant !== undefined && { tenant: config.tenant }),
+    input: config.input,
+    ...(config.fields !== undefined && { fields: config.fields })
+  };
+
+  return executeActionRpcRequest<EnqueueSystemReminderResult<Fields extends undefined ? [] : Fields>>(
+    payload,
+    config
+  );
+}
+
+
+/**
+ * Validate: Create a new SystemReminder
+ *
+ * @ashActionType :create
+ * @validation true
+ */
+export async function validate_enqueue_system_reminder(
+  config: {
+  tenant?: string;
+  input: EnqueueSystemReminderInput;
+  headers?: Record<string, string>;
+  fetch_options?: RequestInit;
+  custom_fetch?: (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>;
+}
+): Promise<ValidationResult> {
+  const payload = {
+    action: "enqueue_system_reminder",
+    ...(config.tenant !== undefined && { tenant: config.tenant }),
+    input: config.input
+  };
+
+  return executeValidationRpcRequest<ValidationResult>(
+    payload,
+    config
+  );
+}
+
+
+/**
+ * Validate: Create a new SystemReminder
+ *
+ * @ashActionType :create
+ * @validation true
+ */
+export async function validate_enqueue_system_reminder_channel(config: {
+  channel: Channel;
+  tenant?: string;
+  input: EnqueueSystemReminderInput;
+  result_handler: (result: ValidationResult) => void;
+  error_handler?: (error: any) => void;
+  timeout_handler?: () => void;
+  timeout?: number;
+}) {
+  executeValidationChannelPush<ValidationResult>(
+    config.channel,
+    {
+    action: "enqueue_system_reminder",
+    ...(config.tenant !== undefined && { tenant: config.tenant }),
+    input: config.input
+  },
+    config.timeout,
+    config
+  );
+}
+
+
+/**
+ * Create a new SystemReminder
+ *
+ * @ashActionType :create
+ */
+export async function enqueue_system_reminder_channel<Fields extends EnqueueSystemReminderFields | undefined = undefined>(config: {
+  channel: Channel;
+  tenant?: string;
+  input: EnqueueSystemReminderInput;
+  fields?: Fields;
+  result_handler: (result: EnqueueSystemReminderResult<Fields>) => void;
+  error_handler?: (error: any) => void;
+  timeout_handler?: () => void;
+  timeout?: number;
+}) {
+  executeActionChannelPush<EnqueueSystemReminderResult<Fields>>(
+    config.channel,
+    {
+    action: "enqueue_system_reminder",
+    ...(config.tenant !== undefined && { tenant: config.tenant }),
+    input: config.input,
+    ...(config.fields !== undefined && { fields: config.fields })
+  },
+    config.timeout,
+    config
+  );
+}
+
+
 export type ForgetAgentMemoryResult = | { success: true; data: {}; }
 | { success: false; errors: AshRpcError[]; }
 
@@ -9900,128 +10032,6 @@ export async function get_app_for_origin_type_and_slug_channel<Fields extends Ge
     ...(config.tenant !== undefined && { tenant: config.tenant }),
     input: config.input,
     ...(config.fields !== undefined && { fields: config.fields })
-  },
-    config.timeout,
-    config
-  );
-}
-
-
-export type ForUserPersonalizedInput = {
-  app_id: UUID;
-  user_id: UUID;
-};
-
-export type InferForUserPersonalizedResult = Record<string, any>;
-
-export type ForUserPersonalizedResult = | { success: true; data: InferForUserPersonalizedResult; }
-| { success: false; errors: AshRpcError[]; }
-
-;
-
-/**
- * Execute generic action on App
- *
- * @ashActionType :action
- */
-export async function for_user_personalized(
-  config: {
-  tenant?: string;
-  input: ForUserPersonalizedInput;
-  headers?: Record<string, string>;
-  fetch_options?: RequestInit;
-  custom_fetch?: (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>;
-}
-): Promise<ForUserPersonalizedResult> {
-  const payload = {
-    action: "for_user_personalized",
-    ...(config.tenant !== undefined && { tenant: config.tenant }),
-    input: config.input
-  };
-
-  return executeActionRpcRequest<ForUserPersonalizedResult>(
-    payload,
-    config
-  );
-}
-
-
-/**
- * Validate: Execute generic action on App
- *
- * @ashActionType :action
- * @validation true
- */
-export async function validate_for_user_personalized(
-  config: {
-  tenant?: string;
-  input: ForUserPersonalizedInput;
-  headers?: Record<string, string>;
-  fetch_options?: RequestInit;
-  custom_fetch?: (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>;
-}
-): Promise<ValidationResult> {
-  const payload = {
-    action: "for_user_personalized",
-    ...(config.tenant !== undefined && { tenant: config.tenant }),
-    input: config.input
-  };
-
-  return executeValidationRpcRequest<ValidationResult>(
-    payload,
-    config
-  );
-}
-
-
-/**
- * Validate: Execute generic action on App
- *
- * @ashActionType :action
- * @validation true
- */
-export async function validate_for_user_personalized_channel(config: {
-  channel: Channel;
-  tenant?: string;
-  input: ForUserPersonalizedInput;
-  result_handler: (result: ValidationResult) => void;
-  error_handler?: (error: any) => void;
-  timeout_handler?: () => void;
-  timeout?: number;
-}) {
-  executeValidationChannelPush<ValidationResult>(
-    config.channel,
-    {
-    action: "for_user_personalized",
-    ...(config.tenant !== undefined && { tenant: config.tenant }),
-    input: config.input
-  },
-    config.timeout,
-    config
-  );
-}
-
-
-/**
- * Execute generic action on App
- *
- * @ashActionType :action
- */
-export async function for_user_personalized_channel(config: {
-  channel: Channel;
-  tenant?: string;
-  input: ForUserPersonalizedInput;
-  result_handler: (result: ForUserPersonalizedResult) => void;
-  error_handler?: (error: any) => void;
-  timeout_handler?: () => void;
-  timeout?: number;
-}) {
-  executeActionChannelPush<ForUserPersonalizedResult>(
-    config.channel,
-    {
-    action: "for_user_personalized",
-    ...(config.tenant !== undefined && { tenant: config.tenant }),
-    input: config.input
   },
     config.timeout,
     config
